@@ -16,6 +16,11 @@ RUN uv sync --frozen --no-dev
 # Production stage
 FROM python:3.10-slim
 
+RUN apt-get update \
+    && apt-get install -y --no-remove --only-upgrade bsdutils login util-linux \
+    && rm -rf /var/lib/apt/lists/* \
+    && /usr/local/bin/python -m pip install --no-cache-dir 'setuptools==84.2.1'
+
 # Set working directory
 WORKDIR /app
 
